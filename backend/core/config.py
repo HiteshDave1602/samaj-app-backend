@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     elasticsearch_max_connections: int = 40
     search_rate_per_minute: int = 60  # per member per API process; 429 above it
 
+    # api.navamsha.in key (free plan: 10,000 credits/month, 2 per day fetched; 10 req/3 s). Empty: no automatic fetch,
+    # admins enter days by hand.
+    panchang_api_key: str = ""
+
     # Error reporting. Empty DSN: Sentry stays off (tests, local runs without a .env entry).
     sentry_dsn: str = ""
     sentry_environment: str = "development"  # "production" on the live server

@@ -73,9 +73,25 @@ def set_manual(db: Session, admin: AdminUser, actor: audit.Actor, d: date, data:
     return get_day(db, d)
 
 
+def store_api(db: Session, d: date, values: dict) -> None:
+    """A fetched day (fetch.py), published at once. Only fills a missing date: a manual entry is never replaced (FR-62)."""
+    if _day(db, d):
+        return
+    now = datetime.now(timezone.utc)
+    day = PanchangDay(panchang_id=uuid4(), panchang_date=d, location_code=LOCATION, source="API", fetched_at=now,
+                      published_at=now, **values)
+    db.add(day)
+    try:
+        db.flush()
+        db.add(PanchangRevision(panchang_id=day.panchang_id, source="API", api_status="OK", **values))
+        db.commit()
+    except IntegrityError:  # an admin saved this date meanwhile: theirs stands
+        db.rollback()
+
+
 def status(db: Session, now: datetime) -> dict:
-    """FR-60 as the dashboard sees it. ponytail: no push/email alert yet (notification outbox), and no
-    astrology API fetch yet (provider not chosen, DEP-01), so until then every day needs manual entry."""
+    """FR-60 as the dashboard sees it. Days are fetched ahead by fetch.py when PANCHANG_API_KEY is set.
+    ponytail: no push/email alert yet (notification outbox); the dashboard polls this instead."""
     now_ist = now.astimezone(IST)
     today = _day(db, now_ist.date())
     alert = today is None and now_ist.time() >= ALERT_AT
