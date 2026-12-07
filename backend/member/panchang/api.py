@@ -30,5 +30,5 @@ def panchang(date: date | None = None, member: Member = Depends(get_current_memb
     day = db.scalar(select(PanchangDay).where(PanchangDay.location_code == LOCATION, PanchangDay.panchang_date == d,
                                               PanchangDay.published_at.is_not(None)))
     if day is None:
-        raise HTTPException(404, f"Panchang for {d} is not available yet")
+        raise HTTPException(404, "Panchang for this date is not available yet.")  # fixed text: the app translates it
     return day

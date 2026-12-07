@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Notice, ScreenHeader } from '@/components/ui/form';
+import { Problem, ScreenHeader } from '@/components/ui/form';
 import { api } from '@/lib/api';
 import { locale, tWords, useT } from '@/lib/i18n';
 import { usePalette } from '@/lib/theme';
@@ -18,13 +18,13 @@ export default function PanchangScreen() {
   const palette = usePalette();
   const t = useT();
   const [day, setDay] = useState(() => new Date());
-  const [result, setResult] = useState<{ date: string; p?: Panchang; error?: string }>();
+  const [result, setResult] = useState<{ date: string; p?: Panchang; error?: unknown }>();
   const date = ymd(day);
 
   useEffect(() => {
     api<Panchang>(`/member/panchang?date=${date}`).then(
       (p) => setResult({ date, p }),
-      (e) => setResult({ date, error: e.message }),
+      (error) => setResult({ date, error }),
     );
   }, [date]);
 
@@ -68,8 +68,8 @@ export default function PanchangScreen() {
             </View>
           </View>
         ) : (
-          // ponytail: one message for every failure while Panchang data isn't loaded yet; show result.error once it is
-          <Notice title="Coming soon" body="Daily Panchang will be available here soon." tone={palette.info} />
+          // 404 (day not fetched or entered yet) shows as a calm note; no connection / server error in red
+          <Problem title="Could not load Panchang" error={result.error} />
         )}
       </View>
     </SafeAreaView>

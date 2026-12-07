@@ -336,7 +336,9 @@ const T: Record<string, [string, string]> = {
   Expectations: ['અપેક્ષાઓ', 'अपेक्षाएँ'],
 
   // news & panchang
-  'Could not load news': ['સમાચાર લોડ થઈ શક્યા નહીં', 'समाचार लोड नहीं हो सके'],
+  'Could not load Panchang': ['પંચાંગ લોડ થઈ શક્યું નહીં', 'पंचांग लोड नहीं हो सका'],
+  'Panchang for this date is not available yet.': ['આ તારીખનું પંચાંગ હજી ઉપલબ્ધ નથી.', 'इस तारीख का पंचांग अभी उपलब्ध नहीं है।'],
+  'Could not load news':['સમાચાર લોડ થઈ શક્યા નહીં', 'समाचार लोड नहीं हो सके'],
   'No news yet': ['હજી કોઈ સમાચાર નથી', 'अभी कोई समाचार नहीं'],
   "Your city admin hasn't posted anything.": ['તમારા શહેરના એડમિને હજી કંઈ મૂક્યું નથી.', 'आपके शहर के एडमिन ने अभी कुछ पोस्ट नहीं किया।'],
   'Create news': ['સમાચાર બનાવો', 'समाचार बनाएँ'],
@@ -371,8 +373,6 @@ const T: Record<string, [string, string]> = {
   'Go to today': ['આજ પર જાઓ', 'आज पर जाएँ'],
   Tithi: ['તિથિ', 'तिथि'],
   Yoga: ['યોગ', 'योग'],
-  'Coming soon': ['ટૂંક સમયમાં આવી રહ્યું છે', 'जल्द आ रहा है'],
-  'Daily Panchang will be available here soon.': ['દૈનિક પંચાંગ ટૂંક સમયમાં અહીં ઉપલબ્ધ થશે.', 'दैनिक पंचांग जल्द ही यहाँ उपलब्ध होगा।'],
 
   // profile & edit profile
   Age: ['ઉંમર', 'आयु'],

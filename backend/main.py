@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 import sentry_sdk
@@ -14,6 +15,7 @@ from cityadmin.matrimony.api import router as matrimony_router
 from cityadmin.member_approval.api import router as member_approval_router
 from cityadmin.member_export.api import router as member_export_router
 from cityadmin.member_import.api import router as member_import_router
+from cityadmin.panchang import fetch as panchang_fetch
 from cityadmin.panchang.api import router as panchang_router
 from cityadmin.requests.api import router as admin_requests_router
 from core import guard, media
@@ -58,7 +60,12 @@ if settings.sentry_dsn:
 async def lifespan(_app: FastAPI):
     if es.enabled():
         es.client()  # the process's one ES client; requests share its connection pool
+    # keeps the Panchang filled ahead; an advisory lock lets only one API process call the provider
+    panchang_task = asyncio.create_task(panchang_fetch.loop()) if settings.panchang_api_key else None
     yield
+    if panchang_task:
+        panchang_fetch.stop.set()
+        panchang_task.cancel()
     es.close()
 
 
